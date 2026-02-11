@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranger Dice</title>
+    <link rel="stylesheet" href="styles.css"> <link rel="stylesheet" href="dice.css">   </head>
+<body>
+
+    <div class="upside-down-overlay"></div>
+    <div class="scanlines"></div>
+
+    <div class="container">
+        
+        <div class="game-header">
+            <h1 class="stranger-title">STRANGER <br> DICE</h1>
+            <p class="subtitle">THE FINAL BATTLE FOR HAWKINS</p>
+        </div>
+
+        <div class="instructions-panel">
+            <h3>⚠️ HAWKINS LAB // CLASSIFIED</h3>
+            <ul>
+                <li><span class="highlight">CLICK YOUR DIE</span> to attack Vecna.</li>
+                <li>🎲<span class="white">Roll 1:</span> <strong>PSYCHIC BACKFIRE</strong> (Attack misses)</li>
+                <li>🎲<span class="white">Roll 2-5:</span> <strong>NORMAL ATTACK</strong> (Attack deals "roll" + 5 dmg.)</li>
+                <li>🎲 <span class="white">Roll 6:</span> <strong>CRITICAL HIT</strong> (15 Dmg)</li>
+                <li>Vecna will counter-attack automatically.</li>
+            </ul>
+        </div>
+
+        <div id="game-area" class="battle-arena">
+            
+            <div class="character-card villain" id="enemy-card">
+                
+                <div class="card-header">
+                    <div class="header-left">
+                        <div class="avatar-frame villain-border">
+                            <img src="vecna.jpg" alt="Vecna" class="character-image">
+                        </div>
+                        <div class="name-col">
+                            <span class="name-text">VECNA</span>
+                        </div>
+                    </div>
+                    <div class="hp-text" id="enemy-hp-text">50/50</div>
+                </div>
+
+                <div class="health-bar-container">
+                    <div id="enemy-hp-bar" class="health-bar-fill villain-fill" style="width: 100%;"></div>
+                </div>
+
+                <div class="dice-wrapper">
+                    <div class="dice enemy-dice" id="enemy-dice" data-face="6">
+                        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="terminal-log">
+                <p id="battle-log">> UPLINK ESTABLISHED...</p>
+            </div>
+
+            <div class="character-card hero" id="player-card">
+                
+                <div class="dice-wrapper move-up">
+                    <p class="click-hint">👇 CLICK DIE TO ATTACK 👇</p>
+                    <div class="dice hero-dice" id="player-dice" onclick="playerTurn()" data-face="1">
+                        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                    </div>
+                </div>
+
+                <div class="card-header">
+                    <div class="header-left">
+                        <div class="avatar-frame hero-border">
+                             <img src="st.jpg" alt="Eleven" class="character-image">
+                        </div>
+                        <div class="name-col">
+                            <span class="name-text">You</span>
+                        </div>
+                    </div>
+                    <div class="hp-text" id="player-hp-text">40/40</div>
+                </div>
+
+                <div class="health-bar-container">
+                    <div id="player-hp-bar" class="health-bar-fill hero-fill" style="width: 100%;"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="result-screen" style="display: none;">
+            <div class="result-content">
+                <h1 id="result-title" class="stranger-title"></h1>
+                <p id="result-message"></p>
+                <button class="play-btn" onclick="resetGame()">RESTART</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="dice.js"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+/* ============================
+   STRANGER DICE - COMPLETE THEME
+   ============================ */
+
+/* 1. Global Reset & Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
+body {
+    background-color: #050505; /* Deep Black */
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    color: #e2e8f0;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 2. Atmosphere (Background Effects) */
+.upside-down-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, #000 85%),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(20, 0, 0, 0.2) 3px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.scanlines {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.3;
+}
+
+.container {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 5;
+}
+
+/* 3. Typography */
+.stranger-title {
+    font-family: 'Times New Roman', serif;
+    font-weight: 900;
+    font-size: 3.5rem;
+    color: transparent;
+    -webkit-text-stroke: 1.5px #ff0000;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+    text-align: center;
+    letter-spacing: -3px;
+    margin: 10px 0;
+    line-height: 0.9;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+/* 4. Instructions Panel */
+.instructions-panel {
+    background: rgba(20, 20, 20, 0.8);
+    border: 1px dashed #555;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+.instructions-panel h3 {
+    color: #ff0000;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+}
+
+.instructions-panel ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.instructions-panel li { margin-bottom: 5px; }
+.highlight { color: #00e5ff; font-weight: bold; }
+.white { color: #fff; }
+
+/* 5. Character Cards */
+.character-card {
+    background: rgba(15, 15, 15, 0.9);
+    border: 2px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    transition: transform 0.2s;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.name-col { display: flex; flex-direction: column; }
+.name-text {
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+.role-text { font-size: 0.7rem; color: #666; letter-spacing: 2px; text-transform: uppercase;}
+
+.hp-text {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: monospace;
+}
+
+/* 6. Avatars */
+.avatar-frame {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #000;
+    border: 3px solid #444;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.character-image { width: 100%; height: 100%; object-fit: cover; }
+.villain-border { border-color: #ef4444; box-shadow: 0 0 12px #ef4444; }
+.hero-border { border-color: #00e5ff; box-shadow: 0 0 12px #00e5ff; }
+
+/* 7. Health Bars (Full Width) */
+.health-bar-container {
+    width: 100%;
+    height: 22px;
+    background: #111;
+    border: 1px solid #444;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.health-bar-fill {
+    height: 100%;
+    transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.villain-fill {
+    background: linear-gradient(90deg, #7f1d1d, #dc2626);
+    box-shadow: 0 0 15px #dc2626;
+}
+
+.hero-fill {
+    background: linear-gradient(90deg, #0e7490, #06b6d4);
+    box-shadow: 0 0 15px #06b6d4;
+}
+
+/* 8. Battle Log */
+.terminal-log {
+    background: #000;
+    border: 1px solid #00e5ff;
+    color: #00e5ff;
+    padding: 15px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.95rem;
+    min-height: 50px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 5px #00e5ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* 9. Dice Styling */
+.dice-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15px;
+}
+.move-up { margin-top: 0; margin-bottom: 20px; }
+
+.dice {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 10px;
+    gap: 3px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    transition: transform 0.2s;
+}
+
+/* Hero Dice */
+.hero-dice {
+    background: #e2e8f0;
+    border: 2px solid #00e5ff;
+    cursor: pointer;
+}
+.hero-dice:hover { transform: scale(1.05) translateY(-2px); box-shadow: 0 0 20px #00e5ff; }
+.hero-dice:active { transform: scale(0.95); }
+.hero-dice .pip { background: #000; }
+
+/* Enemy Dice */
+.enemy-dice {
+    background: #2a0a0a;
+    border: 2px solid #ef4444;
+}
+.enemy-dice .pip { background: #ef4444; box-shadow: 0 0 4px #ef4444; }
+
+/* Pips Visibility */
+.pip { visibility: hidden; border-radius: 50%; width: 100%; height: 100%; }
+.dice[data-face="1"] .pip:nth-child(5) { visibility: visible; }
+.dice[data-face="2"] .pip:nth-child(1), .dice[data-face="2"] .pip:nth-child(9) { visibility: visible; }
+.dice[data-face="3"] .pip:nth-child(1), .dice[data-face="3"] .pip:nth-child(5), .dice[data-face="3"] .pip:nth-child(9) { visibility: visible; }
+.dice[data-face="4"] .pip:nth-child(1), .dice[data-face="4"] .pip:nth-child(3), .dice[data-face="4"] .pip:nth-child(7), .dice[data-face="4"] .pip:nth-child(9) { visibility: visible; }
+.dice[data-face="5"] .pip:nth-child(1), .dice[data-face="5"] .pip:nth-child(3), .dice[data-face="5"] .pip:nth-child(5), .dice[data-face="5"] .pip:nth-child(7), .dice[data-face="5"] .pip:nth-child(9) { visibility: visible; }
+.dice[data-face="6"] .pip:nth-child(1), .dice[data-face="6"] .pip:nth-child(3), .dice[data-face="6"] .pip:nth-child(4), .dice[data-face="6"] .pip:nth-child(6), .dice[data-face="6"] .pip:nth-child(7), .dice[data-face="6"] .pip:nth-child(9) { visibility: visible; }
+
+.click-hint {
+    color: #00e5ff;
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+    font-weight: bold;
+    animation: pulse 1.5s infinite;
+}
+
+/* 10. Result Screen */
+#result-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+.result-content { padding: 40px; border: 2px solid #ff0000; box-shadow: 0 0 50px #ff0000; }
+
+.play-btn {
+    background: transparent;
+    border: 2px solid #00e5ff;
+    color: #00e5ff;
+    padding: 15px 30px;
+    font-family: 'Courier Prime', monospace;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-top: 20px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+.play-btn:hover { background: #00e5ff; color: #000; box-shadow: 0 0 20px #00e5ff; }
+
+/* 11. Animations */
+.rolling { animation: spin 0.5s ease-in-out; }
+.shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(720deg); } }
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+@keyframes shake {
+  10%, 90% { transform: translate3d(-4px, 0, 0); }
+  20%, 80% { transform: translate3d(4px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+  40%, 60% { transform: translate3d(6px, 0, 0); }
+}
